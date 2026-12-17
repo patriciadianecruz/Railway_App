@@ -64,7 +64,7 @@ export default function SignupPage() {
 
     try {
       await registerWithNest(form);
-      router.replace("/login");
+      router.replace("/signup");
     } catch (reason) {
       setError(reason.message || "Unable to register this account.");
     } finally {
