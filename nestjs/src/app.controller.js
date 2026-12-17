@@ -25,6 +25,12 @@ class AppController {
     const uid = this.userService.getSessionUid(cookieHeader);
     return this.userService.updateProfile(uid, body);
   }
+    async deactivateAccount(cookieHeader, response) {
+    const uid = this.userService.getSessionUid(cookieHeader);
+    const result = await this.userService.deactivateAccount(uid);
+    response.setHeader("Set-Cookie", this.userService.clearSessionCookie());
+    return result;
+  }
   logout(response) {
     response.setHeader("Set-Cookie", this.userService.clearSessionCookie());
     return { success: true, message: "Logged out." };
@@ -123,6 +129,28 @@ Body()(
     AppController.prototype,
     "updateProfile",
     1
+);
+
+// Deactivate account
+Post("auth/deactivate")(
+  AppController.prototype,
+  "deactivateAccount",
+  Object.getOwnPropertyDescriptor(
+    AppController.prototype,
+    "deactivateAccount"
+  )
+);
+
+Headers("cookie")(
+  AppController.prototype,
+  "deactivateAccount",
+  0
+);
+
+Res({ passthrough: true })(
+  AppController.prototype,
+  "deactivateAccount",
+  1
 );
 
 // Logout

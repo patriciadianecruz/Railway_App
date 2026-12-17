@@ -202,6 +202,21 @@ class UserService {
     return { success: true, message: "Profile updated in Neon Postgres.", user: publicUser(updated) };
   }
 
+  async deactivateAccount(uid) {
+    const updated = await db.orm.public.User.whereUnique({ uid }).update({
+      isActive: 0,
+    });
+
+    if (!updated) {
+      throw new UnauthorizedException("Please log in to continue.");
+    }
+
+    return {
+      success: true,
+      message: "Your account has been deactivated.",
+    };
+  }
+
   clearSessionCookie() {
     return `${SESSION_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`;
   }

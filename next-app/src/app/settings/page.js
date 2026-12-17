@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import AppHeader from "../components/AppHeader";
-import { getProfileWithNest, updateProfileWithNest } from "../lib/nest-api";
+import { getProfileWithNest, updateProfileWithNest, deactivateAccountWithNest } from "../lib/nest-api";
+import { useRouter } from "next/navigation";
+
 
 const emptyProfile = {
   fullName: "",
@@ -15,12 +17,15 @@ const emptyProfile = {
   email: "",
 };
 
+
 export default function SettingsPage() {
   const [profile, setProfile] = useState(emptyProfile);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const router = useRouter();
+  const [deactivating, setDeactivating] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -59,6 +64,25 @@ export default function SettingsPage() {
       setSaving(false);
     }
   }
+  async function deactivate() {
+  const confirmed = window.confirm(
+    "Deactivate your account? You will be logged out and will not be able to log in again."
+  );
+
+  if (!confirmed) return;
+
+  setError("");
+  setDeactivating(true);
+
+  try {
+    await deactivateAccountWithNest();
+    router.replace("/login");
+    router.refresh();
+  } catch (reason) {
+    setError(reason.message || "Could not deactivate your account.");
+    setDeactivating(false);
+  }
+}
 
   return (
     <main className="home-page">
@@ -162,7 +186,21 @@ export default function SettingsPage() {
             <button className="button button-primary field-wide" disabled={saving} type="submit">
               {saving ? "Saving changes…" : "Save profile"}
             </button>
+            
+            <section className="field-wide" aria-labelledby="deactivate-heading">
+              <h2 id="deactivate-heading">Deactivate account</h2>
+              <p>Your account will be disabled, and you will be logged out.</p>
+              <button
+                className="button button-outline"
+                disabled={deactivating}
+                onClick={deactivate}
+                type="button"
+              >
+                {deactivating ? "Deactivating…" : "Deactivate account"}
+              </button>
+            </section>
           </form>
+          
         )}
       </div>
     </main>

@@ -93,3 +93,12 @@ export async function logoutWithNest({ keepalive = false } = {}) {
 
   return readApiResponse(response, "Logging out");
 }
+
+// Deactivate Account
+export async function deactivateAccountWithNest() {
+  const response = await fetch("/api?action=deactivate", {
+    method: "POST",
+  });
+
+  return readApiResponse(response, "Deactivating account");
+}

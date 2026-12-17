@@ -11,6 +11,7 @@ async function forwardRequest(request, action) {
       register: { method: "POST", path: "register" },
       profile: { method: request.method, path: "profile" },
       logout: { method: "POST", path: "logout" },
+      deactivate: { method: "POST", path: "deactivate" },
     };
 
     const endpoint = endpoints[action];
