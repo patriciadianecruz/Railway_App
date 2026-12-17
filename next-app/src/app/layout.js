@@ -1,5 +1,6 @@
 ﻿import { Geist, Geist_Mono } from "next/font/google";
 import SessionHistoryGuard from "./components/SessionHistoryGuard";
+import PwaInstallPrompt from "./components/PwaInstallPrompt";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">
         <SessionHistoryGuard>{children}</SessionHistoryGuard>
+        <PwaInstallPrompt />
       </body>
     </html>
   );
