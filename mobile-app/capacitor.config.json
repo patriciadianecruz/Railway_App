@@ -1,0 +1,10 @@
+{
+  "appId": "com.avasia.app",
+  "appName": "Avasia",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false
+    }
+  }
+}
