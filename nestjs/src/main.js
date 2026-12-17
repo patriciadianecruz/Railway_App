@@ -12,7 +12,7 @@ const app = await NestFactory.create(AppModule);
 app.enableCors({
   origin: [
     "http://localhost:3000",
-    "http://https://railwayapp-production-77f2ae11.up.railway.app/"
+    "https://railwayapp-production-77f2ae11.up.railway.app",
   ],
   credentials: true,
   methods: ["GET", "POST", "PATCH", "OPTIONS"],
