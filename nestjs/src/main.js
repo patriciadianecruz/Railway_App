@@ -15,6 +15,7 @@ app.enableCors({
     "https://railwayapp-production-77f2ae11.up.railway.app",
     "http://localhost",
     "https://localhost",
+    "capacitor://localhost",
   ],
   credentials: true,
   methods: ["GET", "POST", "PATCH", "OPTIONS"],
