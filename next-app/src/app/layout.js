@@ -18,6 +18,14 @@ export const metadata = {
   description: "A quiet task list, saved securely in Neon Postgres.",
 };
 
+export const viewport = {
+  width: device-width,
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+
+};
+
 export default function RootLayout({ children }) {
   return (
     <html
