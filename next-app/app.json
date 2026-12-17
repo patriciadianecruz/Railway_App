@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "4b5ece58-d2aa-418b-aeb9-1c9e0f4a2c66"
+      }
+    },
+    "android": {
+      "package": "com.didiaaa.nextapp"
+    },
+    "ios": {
+      "bundleIdentifier": "com.didiaaa.nextapp",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}
