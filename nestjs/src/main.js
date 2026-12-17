@@ -13,6 +13,8 @@ app.enableCors({
   origin: [
     "http://localhost:3000",
     "https://railwayapp-production-77f2ae11.up.railway.app",
+    "http://localhost",
+    "https://localhost",
   ],
   credentials: true,
   methods: ["GET", "POST", "PATCH", "OPTIONS"],
