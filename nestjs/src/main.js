@@ -12,8 +12,7 @@ const app = await NestFactory.create(AppModule);
 app.enableCors({
   origin: [
     "http://localhost:3000",
-    "https://frontend-diane-a92b.vercel.app",
-    "https://frontend-nine-ebon-hdkcemx4h5.vercel.app"
+    "http://https://railwayapp-production-77f2ae11.up.railway.app/"
   ],
   credentials: true,
   methods: ["GET", "POST", "PATCH", "OPTIONS"],
