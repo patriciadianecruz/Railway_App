@@ -4,19 +4,17 @@ import { AppModule } from "./app.module.js";
 
 const app = await NestFactory.create(AppModule);
 
-// const frontendOrigins = [
-//   process.env.FRONTEND_URL,
-  
-// ].filter(Boolean);
+const frontendOrigins = [
+  process.env.FRONTEND_URL,
+  "http://localhost:3000",
+  "https://railwayapp-production-77f2ae11.up.railway.app",
+  "http://localhost",
+  "https://localhost",
+  "capacitor://localhost",
+].filter(Boolean);
 
 app.enableCors({
-  origin: [
-    "http://localhost:3000",
-    "https://railwayapp-production-77f2ae11.up.railway.app",
-    "http://localhost",
-    "https://localhost",
-    "capacitor://localhost",
-  ],
+  origin: frontendOrigins,
   credentials: true,
   methods: ["GET", "POST", "PATCH", "OPTIONS"],
 });
